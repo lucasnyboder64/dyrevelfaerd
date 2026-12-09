@@ -1,0 +1,56 @@
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 421px);
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.catcard {
+    width: 421px;
+    height: 500px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 24px;
+    object-fit: cover;
+    overflow: hidden;
+    border: 1px solid #D5DFD1;
+}
+
+.catcard img {
+    width: 95%;
+    height: 252px;
+    align-self: center;
+    margin-top: 10px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.catcard div {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px;
+}
+
+.catcard h1 {
+    color: #193F32;
+    font-family: "Inter", sans-serif;
+    font-size: 1.625rem;
+    line-height: 30px;
+}
+
+.catcard p {
+    color: #41574C;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    line-height: 24px;
+}
+
+.title {
+    padding-left: 40px;
+    color: #193F32;
+    font-family: "Inter", sans-serif;
+    font-size: 3rem;
+    line-height: 66px;
+}
