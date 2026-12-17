@@ -1,17 +1,50 @@
+"use client"
+
+import { useActionState } from 'react';
+import TilfoejAction from './actions/tilfoejAction';
 import styles from '../admin/admin.module.css';
 
+const initialState = {
+    values: {
+        name: "",
+        description: "",
+        age: undefined,
+        assetId: undefined,
+    },
+
+    errors: undefined
+}
+
 export default function TilfoejForm() {
+    const [state, formAction, isPending] = useActionState(TilfoejAction, initialState)
+
     return (
-        <form className={styles.form}>
-            <label htmlFor="name">Navn:</label>
-            <input type="text" name="name"></input>
-            <label htmlFor="beskrivelse">Beskrivelse:</label>
-            <textarea name="beskrivelse"></textarea>
-            <label htmlFor="antal_dage">Antal Dage:</label>
-            <input type="text" name="antal_dage"></input>
-            <label htmlFor="id_dyr">ID på billedet af dyret:</label>
-            <input type="text" name="id_dyr"></input>
+        <form className={styles.form} action={formAction}>
+            <div className={styles.inputs}>
+                <label htmlFor="name">Navn:</label>
+                <input type="text" name="name" defaultValue={state.values.name}></input>
+                {state.errors?.name && <p>{state.errors.name}</p>}
+            </div>
+
+            <div className={styles.inputs}>
+                <label htmlFor="description">Beskrivelse:</label>
+                <textarea name="description" defaultValue={state.values.description}></textarea>
+                {state.errors?.description && <p>{state.errors.description}</p>}
+            </div>
+
+            <div className={styles.inputs}>
+                <label htmlFor="age">Antal Dage:</label>
+                <input type="number" name="age" defaultValue={state.values.age ?? ""}></input>
+                {state.errors?.age && <p>{state.errors.age}</p>}
+            </div>
+
+            <div className={styles.inputs}>
+                <label htmlFor="assetId">ID på billedet af dyret:</label>
+                <input type="text" name="assetId" defaultValue={state.values.assetId ?? ""}></input>
+            </div>
+
             <input type="file"></input>
+            <button type="submit" disabled={isPending}>{isPending ? "Opretter dyr" : "Opret Dyr"}</button>
         </form>
     )
 }
