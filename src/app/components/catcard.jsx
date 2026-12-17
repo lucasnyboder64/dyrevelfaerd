@@ -1,5 +1,8 @@
+import Image from 'next/image';
 import styles from '../adopter/adopter.module.css'
 import { fetchData } from '../lib/fetchData'
+import CatImage from './CatImage';
+import Link from 'next/link';
 
 export default async function CatCards() {
 
@@ -9,8 +12,16 @@ export default async function CatCards() {
     return (
         <section className={styles.cards}>
             {cardInfo.map((card) => (
+
                 <div key={card.id} className={styles.catcard}>
-                    <img src={card.asset.url} />
+                    <Link
+                        href={`/adopter/${card.id}`}
+                        key={card.id}
+                        className={styles.catcard}
+                    >
+                        <CatImage src={card.asset.url} name={card.name} />
+                    </Link>
+
                     <div>
                         <h1>{card.name}</h1>
                         <p>{card.description}</p>

@@ -27,11 +27,13 @@
     aspect-ratio: 632/480;
     overflow: hidden;
     flex-shrink: 0;
+    width: 50%;
 }
 
 .title {
     font-family: "Inter", sans-serif;
     font-size: 3.875rem;
+    word-wrap: break-word;
 }
 
 .subheading {
@@ -71,7 +73,7 @@
 }
 
 .tilmeld_nyhedsbrev {
-    max-width: 536px;
+    max-width: 500px;
     width: 100%;
     margin-left: 50px;
 }
@@ -97,7 +99,7 @@
     margin: 0 auto;
     background-color: #E6EDDF;
     max-width: 1312px;
-    width: 100%;
+    width: 90%;
     min-height: 248px;
     padding: 20px;
     border-radius: 28px;
@@ -128,7 +130,22 @@
     border: none;
     cursor: pointer;
     border-radius: 28px;
-    margin: 10px;
+    margin-top: 10px;
+}
+
+.error {
+    color: red;
+}
+
+.sronly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
 }
 
 @media (max-width: 700px) {
@@ -146,11 +163,14 @@
         justify-content: center;
     }
 
+    .card {
+        width: 90%;
+    }
+
     .nyhedsbrev {
         flex-direction: column;
         align-items: start;
         width: 90%;
-
     }
 
     .tilmeld_nyhedsbrev {
@@ -163,9 +183,19 @@
         align-items: start;
         max-width: 244px;
         width: 100%;
+        margin-top: 20px;
+    }
+
+    .signup input {
+        margin: 4px 0px;
     }
 
     .hero_image_container img {
         border-radius: 28px;
     }
+
+    .hero_image_container {
+        width: auto;
+    }
+
 }

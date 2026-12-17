@@ -7,7 +7,7 @@ export default async function AnimalEmergency() {
 
     return (
         <section className="animal_emergency">
-            <div>
+            <div className="animal_emergency_text">
                 <h1>{dyrInoed.title}</h1>
                 <p>{dyrInoed.content}</p>
             </div>

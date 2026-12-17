@@ -29,7 +29,6 @@
     max-width: 421px;
     width: 100%;
     min-height: 654px;
-    aspect-ratio: 381/230;
     overflow: hidden;
     flex-shrink: 0;
     background-color: white;
@@ -42,12 +41,12 @@
 
 .extra {
     max-width: 365px;
-    width: 100%;
+    width: 90%;
     min-height: 87px;
     background-color: #E6EDDF;
     align-self: center;
     position: absolute;
-    bottom: 30px;
+    bottom: 20px;
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -95,6 +94,7 @@
 .adopter .left {
     max-width: 700px;
     width: 100%;
+    padding: 60px;
     align-self: center;
 }
 
@@ -135,6 +135,7 @@
     .adopter {
         flex-direction: column;
         border-radius: 28px;
+        width: 90%;
     }
 
     .image_container {
@@ -144,5 +145,10 @@
 
     .adopter img {
         border-radius: 28px;
+    }
+
+    .card,
+    .cat {
+        width: 90%;
     }
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LogUdKnap from "./logud";
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -26,7 +27,10 @@ export default function Navbar() {
                 <ul>
                     <li className={pathname === "/" ? "active" : ""}><Link href="/">Hjem</Link></li>
                     <li className={pathname === "/frivillig" ? "active" : ""}><Link href="/frivillig">Bliv frivillig</Link></li>
-                    <li className={pathname === "/adopter" ? "active" : ""}><Link href="/adopter">Adopter et dyr</Link></li>
+                    <li className={pathname.startsWith("/adopter") ? "active" : ""}>
+                        <Link href="/adopter">Adopter et dyr</Link>
+                    </li>
+                    {pathname === "/admin" && (<li><LogUdKnap /></li>)}
                 </ul>
             </div>
         </nav>

@@ -1,0 +1,39 @@
+.catImage {
+    margin: 0 auto;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 24px;
+}
+
+.catName {}
+
+.catDescription {
+    color: #193F32;
+    font-family: "Inter", sans-serif;
+    line-height: 24px;
+}
+
+.catText {
+    color: #193F32;
+    font-family: "Inter", sans-serif;
+}
+
+.catCard {}
+
+.aboutCat {
+    margin: 0 auto;
+    object-fit: cover;
+    max-width: 480px;
+    width: 100%;
+    background-color: #E6EDDF;
+    height: auto;
+    margin-bottom: 60px;
+    padding: 40px;
+    border-radius: 24px;
+}
+
+@media (max-width: 700px) {
+    .aboutCat {
+        width: 90%;
+    }
+}

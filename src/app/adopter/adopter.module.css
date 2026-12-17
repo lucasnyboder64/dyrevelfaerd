@@ -15,16 +15,21 @@
     border-radius: 24px;
     object-fit: cover;
     overflow: hidden;
-    border: 1px solid #D5DFD1;
+    aspect-ratio: 397 / 252;
 }
 
 .catcard img {
+    width: 100%;
+}
+
+.catImage {
     width: 95%;
     height: 252px;
     align-self: center;
     margin-top: 10px;
     border-radius: 16px;
     object-fit: cover;
+    cursor: pointer;
 }
 
 .catcard div {
