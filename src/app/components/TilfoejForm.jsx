@@ -8,8 +8,7 @@ const initialState = {
     values: {
         name: "",
         description: "",
-        age: undefined,
-        assetId: undefined,
+        age: "",
     },
 
     errors: undefined
@@ -43,7 +42,14 @@ export default function TilfoejForm() {
                 <input type="text" name="assetId" defaultValue={state.values.assetId ?? ""}></input>
             </div>
 
-            <input type="file"></input>
+            <div className={styles.input}>
+                <label htmlFor="file">Upload din fil her: </label>
+                <input type="file" name="file" id="file"></input>
+                {state.errors?.file && <p>{state.errors.file}</p>}
+            </div>
+
+            {state.errors?.formError && <p role="alert">{state.errors.formError}</p>}
+
             <button type="submit" disabled={isPending}>{isPending ? "Opretter dyr" : "Opret Dyr"}</button>
         </form>
     )

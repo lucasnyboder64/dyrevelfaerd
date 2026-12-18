@@ -19,7 +19,8 @@ export default async function CatCards() {
                         key={card.id}
                         className={styles.catcard}
                     >
-                        <CatImage src={card.asset.url} name={card.name} />
+                        {/* <CatImage src={card.asset.url} name={card.name} /> */}
+                        <CatImage animal={card} />
                     </Link>
 
                     <div>

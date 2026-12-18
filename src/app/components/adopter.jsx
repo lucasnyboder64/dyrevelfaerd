@@ -12,15 +12,17 @@ export default async function Adopter() {
                 <p>{adopterInfo.content}</p>
             </div>
 
-            <div className={styles.image_container}>
-                <Image
-                    src={adopterInfo.asset.url}
-                    alt={adopterInfo.title}
-                    width={adopterInfo.asset.width || 512}
-                    height={adopterInfo.asset.height || 360}
-                    sizes="(max-width: 700px) 90vw, 512px"
-                />
-            </div>
+            {adopterInfo.asset?.url && (
+                <div className={styles.image_container}>
+                    <Image
+                        src={adopterInfo.asset.url}
+                        alt={adopterInfo.title}
+                        width={adopterInfo.asset.width || 512}
+                        height={adopterInfo.asset.height || 360}
+                        sizes="(max-width: 700px) 90vw, 512px"
+                    />
+                </div>
+            )}
         </section>
     )
 }

@@ -28,7 +28,7 @@ export default async function AdminPage() {
             </div>
 
             {cardInfo.map((card) => (
-                <CatCardAdmin key={card.id} src={card.asset.url} name={card.name} />
+                <CatCardAdmin key={card.id} animal={card} />
             ))}
         </>
     )
